@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML5 Image Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    canvas {
+      border: 2px solid #333;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Creating and Displaying Images using HTML5 Canvas</h2>
+
+  <!-- Canvas Element -->
+  <canvas id="myCanvas" width="500" height="300"></canvas>
+
+  <script>
+    // Get canvas and context
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Draw a rectangle (acts like an image shape)
+    ctx.fillStyle = "#4CAF50";
+    ctx.fillRect(20, 20, 150, 100);
+
+    // Add text on canvas
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px Arial";
+    ctx.fillText("HTML5 Canvas", 35, 75);
+
+    // Load and draw an image
+    const img = new Image();
+    img.src = "https://via.placeholder.com/120"; // sample image
+
+    img.onload = function () {
+      ctx.drawImage(img, 220, 50, 120, 120);
+    };
+
+    // Draw a circle
+    ctx.beginPath();
+    ctx.arc(420, 80, 40, 0, Math.PI * 2);
+    ctx.fillStyle = "#2196F3";
+    ctx.fill();
+    ctx.closePath();
+  </script>
+
+</body>
+</html>
